@@ -1,14 +1,16 @@
 # JVC F-Series 29" RGB mod (AV-F2983, chassis CM-II', TB1227BN)
 
+By Joe de Lange
+
 Adding an analogue RGB input to a JVC AV-F2983 multi-system CRT by using the **unpopulated teletext section** of the main board. The teletext decoder was never fitted on this model, but the board still routes its RGB and fast blanking (YS) lines into the jungle chip, so all the mod needs is a few resistors, a switch and some wire.
 
 - RGB goes in through the jungle's own analogue RGB inputs (the ones meant for teletext)
 - The on-screen display still works over RGB
-- No SCART needed: I used three RCA sockets, because that suits the RGBS cables I already own (composite sync plus audio on RCA)
+- No SCART needed: three RCA sockets work, which suits RGBS cables with composite sync and audio on RCA. A SCART wiring is given as an alternative
 
 ![Wiring overview](images/wiring-overview.png)
 
-This mod is a clone of the one done on the **NEC FS68V80**, which turned out to be the same JVC chassis. Credit to that thread, and to KPackratt2k for the S-Video sync tip below. My original build thread: [Requesting Advice on RGB Mod for JVC F-Series Multi-System](https://shmups.system11.org/viewtopic.php?p=1524161#p1524161) (shmups.system11.org, 2023).
+The mod follows the one done on the **NEC FS68V80**, which uses the same JVC chassis. Original build thread: [RGB Mod for JVC F-Series Multi-System](https://shmups.system11.org/viewtopic.php?p=1524161#p1524161) (shmups.system11.org, 2023).
 
 ---
 
@@ -79,19 +81,21 @@ Wire a switch between the **R805 pad (5V)** and **R319**, as shown in the photo 
 
 ### 3. Sync
 
-I use **composite sync** into the set's normal composite video input on the rear AV jacks. Select that AV input, close the switch, and the picture comes from the RGB lines while the composite input only supplies timing.
+Feed **composite sync** into the set's normal composite video input on the rear AV jacks. Select that AV input, close the switch, and the picture comes from the RGB lines while the composite input only supplies timing.
 
 **If you want to take sync through the S-Video input instead:** that input only switches on when a cable is plugged in. The S-Video socket's shield is split into a ground pin and a sense pin, and a plugged-in cable joins them. With nothing plugged in, sync never arrives. Three ways round it (from KPackratt2k):
 
 1. Plug an S-Video cable into the socket.
 2. Solder a jumper between the sense pin and the ground pin. This disables the rear composite input.
-3. Use a **double-pole switch**: one pole for blanking, the other to join the S-Video sense and ground pins. This is what I did first, and it works. In the end I went back to composite sync because it worked just as well with the cables I own.
+3. Use a **double-pole switch**: one pole for blanking, the other to join the S-Video sense and ground pins.
+
+Composite sync through the rear composite input works just as well and needs none of this.
 
 ### 4. Connectors
 
-I fitted three **RCA sockets** for R, G and B in spare holes in the rear panel, and use the existing AV jacks for composite sync and audio.
+Three **RCA sockets** for R, G and B fit in spare holes in the rear panel; the existing AV jacks carry composite sync and audio.
 
-If you'd rather fit a SCART socket, this is the equivalent wiring (pins 15/11/7 for R/G/B, grounds commoned, pin 20 to the sync input, pins 2 and 6 to the audio inputs):
+For a SCART socket instead, this is the equivalent wiring (pins 15/11/7 for R/G/B, grounds commoned, pin 20 to the sync input, pins 2 and 6 to the audio inputs):
 
 ![SCART wiring alternative](images/scart-wiring-alternative.jpg)
 
@@ -103,18 +107,18 @@ If you'd rather fit a SCART socket, this is the equivalent wiring (pins 15/11/7 
 2. **Switch closed, no RGB source:** the picture should go black, with the OSD still visible.
 3. **Connect the RGB source** (RGB plus composite sync), select the rear AV input, close the switch.
 
-## Notes from the build
+## Troubleshooting
 
-- **R319 and the bridging wire:** on my first attempt, fitting a resistor at R319 gave no picture at all, composite or RGB, and removing it brought composite back. Check your R319 value and wiring carefully if this happens.
+- **No picture at all (composite or RGB) after fitting R319:** check the R319 value and the switch wiring; removing R319 should bring composite back.
 - **No sync over S-Video:** see the sense pin explanation above.
 - **RGB contrast:** the service menu has a separate contrast setting for the RGB input: V/C submenu, **TEXT (RGB) CONT.** (factory value +50). Adjust it there if RGB looks too bright or too dim compared with your other inputs.
-- **Colour tinge in black:** my set needed **CUT OFF R** (V/C submenu) lowered to fix a slight red tinge in blacks. That's a per-set adjustment after a lot of service work, not part of the mod. Note your factory values before you change anything.
+- **Colour tinge in black:** a slight tinge in blacks (for example red) can be corrected with **CUT OFF R/G/B** in the V/C submenu, after checking the screen (G2) setting. Note the factory values before changing anything.
 
 ---
 
 # Servicing notes
 
-Both of my F-series sets are now fully serviced and running well. These are the faults I found on the AV-F2983 and what fixed them, in case they help someone with the same chassis.
+Known faults on the AV-F2983 (CM-II' chassis) and their fixes.
 
 ## Faults and fixes
 
@@ -125,7 +129,7 @@ Both of my F-series sets are now fully serviced and running well. These are the 
 | Zigzag distortion after 10 to 15 minutes, high-pitched buzz | Anode cap not seated firmly: light arcing | Clean and reseat the cap; silicone dielectric grease on the rubber rim only |
 | Comb pattern on cold start | Broken CN00V (velocity modulation coil) header pads, cracked main board joints | Jumper wires on the pads, reflow |
 | Black band on the left, H-CENT not responding | **D501** (9.1V zener) leaking, weakening the flyback pulse into IC201 pin 6 | Replace D501 (BZX55C9V1) |
-| Intermittent no-start: worked cold, failed to restart when warm; IC921 pin 4 crept up to the over-voltage trip as the board warmed | Several causes stacked up: D501's untrimmed legs touching tracks under the board, cold joints, and parts in the start-up circuit around IC921 | Trim the D501 legs; replace IC921 (STR-F6656), Q922, C924, C932, the 18V zener D925 and the other diodes and resistors around pin 4; resolder every joint in the area |
+| Intermittent no-start: starts cold, fails to restart warm; IC921 pin 4 creeps up to the over-voltage trip as the board warms | Untrimmed component legs touching tracks under the board, cold joints, and parts in the start-up circuit around IC921 | Trim all leads; replace IC921 (STR-F6656), Q922, C924, C932, the 18V zener D925 and the other diodes and resistors around pin 4; resolder every joint in the area |
 
 ## How the power supply starts (IC921, STR-F6656)
 
@@ -142,7 +146,7 @@ Both of my F-series sets are now fully serviced and running well. These are the 
 - If pin 4 rises above about **22.5V**, the chip shuts down and **latches off** until mains is removed, holding pin 4 at about 8 to 9V. Pin 4 creeping up while the set warms is the signature of a fault in the Q922 / D925 / C932 group.
 - A useful test: clip a meter on C924 (against C924's negative leg, **not** the isolated ground) before switching on, and watch where pin 4 settles.
 
-## Parts replaced in the power supply (Mantech, South Africa)
+## Power supply parts (Mantech, South Africa)
 
 | Ref | Part | Mantech code |
 |---|---|---|
@@ -161,9 +165,9 @@ Both of my F-series sets are now fully serviced and running well. These are the 
 
 ## Lessons
 
-- **Trim component leads after soldering.** D501's untrimmed legs caused weeks of intermittent faults.
+- **Trim component leads after soldering.** Untrimmed legs under the board can touch tracks when the board flexes and cause intermittent faults.
 - **Don't solder with a cracked or worn tip.** It makes cold joints that look fine. Use 63/37 leaded solder, remove the old solder, add flux, and check that joints are shiny and concave.
-- **The board labels and the schematic scans don't always agree.** On my board the 18V zener on Q922's base is D925 (the large D926 is the snubber diode), the component-side labels for R921 and R923 are swapped, and R923 is printed **0.82Ω** although the schematic scan reads "82". Go by the part and the solder side.
+- **The board labels and the schematic scans don't always agree.** On this board the 18V zener on Q922's base is D925 (the large D926 is the snubber diode), the component-side labels for R921 and R923 are swapped, and R923 is printed **0.82Ω** although the schematic scan reads "82". Go by the part and the solder side.
 - **Use the right ground.** The power supply parts (IC921, C909, C924, R902) are on the **live side**: measure against IC921 pin 5 or C924's negative leg. Everything else uses the isolated ground (C503 or C508 negative leg, or the tuner can).
 - **Discharge C909 (330µF 400V) through a resistor** before touching the live side. Never short it directly.
 - **First power-up after a repair: use a series bulb** (a 100W 230V halogen in the live wire).
@@ -177,3 +181,9 @@ This chassis has a **live (mains) side** around the power supply, and the tube h
 
 - The NEC FS68V80 RGB mod on shmups.system11.org, which this mod copies
 - KPackratt2k on shmups.system11.org, for the S-Video sense explanation
+
+## License
+
+Fully open: the text, photos and original diagrams in this repo are released under **CC0 1.0** (public domain dedication). Copy, change and republish them for any purpose, with or without credit. See [LICENSE](LICENSE).
+
+The only exception: the annotated schematic image and the SCART wiring image contain excerpts of JVC's service manual schematics, which are not covered. The annotations on them are CC0; the underlying schematic remains JVC's.
